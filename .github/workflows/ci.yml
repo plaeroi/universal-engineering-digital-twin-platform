@@ -1,0 +1,53 @@
+name: Local twin qualification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m ruff check .
+      - run: python -m mypy --strict src/uedtp
+      - run: python -m pytest -q -rs
+      - run: python -m build
+      - name: Verify installed wheel outside checkout
+        shell: python
+        run: |
+          import pathlib, subprocess, tempfile, venv
+          wheel, = pathlib.Path("dist").resolve().glob("*.whl")
+          with tempfile.TemporaryDirectory() as temp:
+              env = venv.EnvBuilder(with_pip=True)
+              env.create(temp)
+              py = env.ensure_directories(temp).env_exe
+              subprocess.run([py, "-m", "pip", "install", str(wheel)], cwd=temp, check=True)
+              subprocess.run([py, "-m", "pip", "check"], cwd=temp, check=True)
+              subprocess.run([py, "-I", "-c", "import uedtp.api, uedtp.models, uedtp.sdk"], cwd=temp, check=True)
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

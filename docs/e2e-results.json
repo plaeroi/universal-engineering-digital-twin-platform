@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "base": "http://127.0.0.1:5173",
+  "steps": [
+    {
+      "name": "Load real frontend and API",
+      "milliseconds": 450.18259999999987
+    },
+    {
+      "name": "Create persisted thermal twin",
+      "milliseconds": 1590.1031
+    },
+    {
+      "name": "Ingest seeded synthetic observations and estimate",
+      "milliseconds": 500.46510000000035
+    },
+    {
+      "name": "Forecast and render uncertainty chart",
+      "milliseconds": 296.76150000000007
+    },
+    {
+      "name": "Inspect actual residual diagnostics",
+      "milliseconds": 106.53369999999995
+    },
+    {
+      "name": "Replay, step and reload persisted state",
+      "milliseconds": 594.0192000000002
+    },
+    {
+      "name": "Render responsive actual workspace",
+      "milliseconds": 543.9439000000002
+    },
+    {
+      "name": "Measure persisted chart mount and two animation frames",
+      "milliseconds": 2311.7389999999996
+    }
+  ],
+  "browserErrors": [],
+  "chart_navigation_render_ms": {
+    "samples": [
+      184.6286,
+      172.22609999999986,
+      274.29309999999987,
+      194.96150000000034,
+      227.6315999999997,
+      185.91670000000067,
+      186.24039999999968
+    ],
+    "median": 186.24039999999968,
+    "interpretation": "31 persisted states; navigation, chart mount, two frames and browser automation overhead; not an isolated renderer microbenchmark"
+  }
+}

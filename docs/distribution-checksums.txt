@@ -1,0 +1,3 @@
+SHA256
+21a323ca805cad4c484141e39365af2a3e788092f11b5d4be9abb554aa9ce6ed  backend/dist/uedtp-0.1.0-py3-none-any.whl
+a1c43949a18457bd814221bd489ea844f82486bcdd193b602d452516091bb6fe  backend/dist/uedtp-0.1.0.tar.gz
